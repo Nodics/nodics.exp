@@ -49,28 +49,6 @@
       "repository": "https://github.com/Nodics/nodics.circa.eWaste.git",
       "packageName": "nodics.circa.eWaste",
       "verifyScript": "verify"
-    },
-    "agoraElectronics": {
-      "name": "nodics.agora.electronics",
-      "displayName": "Agora Electronics storefront",
-      "folder": "nodics.agora.electronics",
-      "siblingFallback": "../nodics.agora.electronics",
-      "type": "storefront",
-      "requiredFor": ["electronics-commerce-storefront", "electronics-customer-journey"],
-      "repository": "https://github.com/Nodics/nodics.agora.electronics.git",
-      "packageName": "nodics.agora.electronics",
-      "verifyScript": "verify"
-    },
-    "agoraTelco": {
-      "name": "nodics.agora.telco",
-      "displayName": "Agora Telco storefront",
-      "folder": "nodics.agora.telco",
-      "siblingFallback": "../nodics.agora.telco",
-      "type": "storefront",
-      "requiredFor": ["telco-commerce-storefront", "telco-customer-journey"],
-      "repository": "https://github.com/Nodics/nodics.agora.telco.git",
-      "packageName": "nodics.agora.telco",
-      "verifyScript": "verify"
     }
   }
 }

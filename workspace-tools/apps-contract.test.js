@@ -7,8 +7,6 @@ const catalogue = catalogueService.loadCatalogue();
 assert.strictEqual(catalogueService.validateCatalogue(catalogue), true);
 assert.deepStrictEqual(catalogueService.appCodes(catalogue), [
     'agoraApparel',
-    'agoraElectronics',
-    'agoraTelco',
     'axis',
     'circaEWaste',
     'nexus'
@@ -22,15 +20,14 @@ catalogueService.appCodes(catalogue).forEach(code => {
     assert(!app.folder.split('/').includes('..'), code + ' nested folder must not escape nodics.exp');
 });
 
-['agoraApparel', 'agoraElectronics', 'agoraTelco'].forEach(code => {
-    assert.strictEqual(catalogue.apps[code].consumesPackages, undefined,
-        code + ' must be self-contained and not require a shared UI source/package checkout');
-    const agora = catalogueService.statusFor(catalogue.apps[code]);
-    assert(agora.name.startsWith('nodics.agora.'), code + ' must be a domain-specific Agora app');
-    if (agora.present) {
-        assert.strictEqual(agora.packageMatches, true, 'Detected ' + code + ' package must preserve app identity');
-    }
-});
+const apparel = catalogue.apps.agoraApparel;
+assert.strictEqual(apparel.consumesPackages, undefined,
+    'agoraApparel must be self-contained and not require a shared UI source/package checkout');
+const apparelStatus = catalogueService.statusFor(apparel);
+assert.strictEqual(apparelStatus.name, 'nodics.agora.apparel');
+if (apparelStatus.present) {
+    assert.strictEqual(apparelStatus.packageMatches, true, 'Detected agoraApparel package must preserve app identity');
+}
 
 const dryRun = catalogueService.fetchApp(catalogue.apps.agoraApparel, 'agoraApparel', true);
 assert.strictEqual(dryRun.fetched, false, 'Dry-run fetch must not clone');
@@ -66,5 +63,23 @@ const readme = fs.readFileSync(path.join(catalogueService.workspaceRoot(), 'READ
         assert(content.includes(clause), relativePath + ' must preserve AI repository entry guidance: ' + clause);
     });
 });
+
+
+// A present storefront must resolve its accelerator through the declared package identity.
+const presentStorefront = Object.values(catalogue.apps).find(entry =>
+    entry.type === 'storefront' && catalogueService.resolveAppDirectory(entry).present);
+if (presentStorefront) {
+    const framework = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'nodics-storefront-owners-'));
+    try {
+        fs.mkdirSync(path.join(framework, 'nodics.accelerators', 'modules'), { recursive: true });
+        const result = require('node:child_process').spawnSync(process.execPath, [
+            path.join(__dirname, 'apps-storefront-ports.js'), '--check', '--framework-root=' + framework
+        ], { encoding: 'utf8' });
+        assert.strictEqual(result.status, 1);
+        assert(result.stderr.includes('Missing Framework storefront endpoint declarations for ' + presentStorefront.packageName));
+    } finally {
+        fs.rmSync(framework, { recursive: true, force: true });
+    }
+}
 
 console.log('nodics.exp app catalogue contract validated');

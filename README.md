@@ -4,8 +4,8 @@
 
 It groups frontend applications for discovery,
 setup, status, and verification, but it does not take ownership of their source
-code. `nodics.axis`, `nodics.nexus`, `nodics.agora.apparel`,
-`nodics.agora.electronics`, `nodics.agora.telco`, and `nodics.circa.eWaste` remain independent
+code. `nodics.axis`, `nodics.nexus`, `nodics.agora.apparel`, and
+`nodics.circa.eWaste` remain independent
 repositories with their own package names, Git history, release flow, CI,
 issues, tests, and runtime behavior.
 
@@ -52,9 +52,7 @@ nodics.exp/
 ├── nodics.axis/
 ├── nodics.nexus/
 ├── nodics.circa.eWaste/
-├── nodics.agora.apparel/
-├── nodics.agora.electronics/
-└── nodics.agora.telco/
+└── nodics.agora.apparel/
 ```
 
 Tooling also supports a sibling fallback for transitional or custom workspaces:
@@ -65,9 +63,7 @@ nodicsRoot/
 ├── nodics.axis/
 ├── nodics.nexus/
 ├── nodics.circa.eWaste/
-├── nodics.agora.apparel/
-├── nodics.agora.electronics/
-└── nodics.agora.telco/
+└── nodics.agora.apparel/
 ```
 
 The preferred local layout is now the nested layout. The fallback exists so
@@ -105,16 +101,13 @@ npm run apps:verify -- --all-present
 ## Application Builder
 
 The Nodics Application Builder should use `nodics.exp/apps.json` as the frontend
-catalogue when a user chooses Axis, Nexus, or a Commerce storefront. Builder
-should ask beginner questions such as "Which commerce domain do you want:
-apparel, electronics, or telco?" and then map that answer to
-`nodics.agora.apparel`, `nodics.agora.electronics`, or `nodics.agora.telco`
-without requiring the user to know repository names.
+catalogue for frontend selection. A user selecting the Apparel Commerce
+storefront gets `nodics.agora.apparel` without having to know the repository name.
 
 ## Domain storefront template rule
 
 Domain storefront templates must be self-contained. A customer or partner who
-chooses Apparel, Electronics, or Telco should be able to clone that one selected
+chooses Apparel should be able to clone the
 storefront repository and run its normal install/build/verify flow without
 manually cloning an additional shared UI source repository.
 
@@ -154,7 +147,5 @@ partner use.
 - Commit Axis changes in `nodics.axis`.
 - Commit Nexus changes in `nodics.nexus`.
 - Commit Agora Apparel changes in `nodics.agora.apparel`.
-- Commit Agora Electronics changes in `nodics.agora.electronics`.
-- Commit Agora Telco changes in `nodics.agora.telco`.
 - Do not commit child application source into the `nodics.exp` repository.
 - Do not put backend-importable data in `nodics.exp`.

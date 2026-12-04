@@ -24,8 +24,6 @@
       "nodics.nexus source",
       "nodics.circa.eWaste source",
       "nodics.agora.apparel source",
-      "nodics.agora.electronics source",
-      "nodics.agora.telco source",
       "backend-importable data"
     ]
   }

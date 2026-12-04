@@ -83,7 +83,7 @@ module.exports = {
         }
         const selected = this.readOption(args, '--apps', '') || this.readOption(args, '--app', '');
         if (!selected) {
-            throw new Error('Select a frontend app with --app=agora, --apps=agora,axis, or --all');
+            throw new Error('Select a frontend app with --app=agoraApparel, --apps=agoraApparel,axis, or --all');
         }
         const codes = selected.split(',').map(value => value.trim()).filter(Boolean);
         codes.forEach(code => {
