@@ -18,8 +18,9 @@ When started from this repository URL, the AI tool must:
 4. descend into `nodics.axis/AGENTS.md`, `nodics.nexus/AGENTS.md`, the selected
    `nodics.agora.*` app `AGENTS.md`, or the owning child application
    README/AGENTS file before app source changes;
-5. use `nodics.installer` only when asked to create, repair, preflight, start,
-   initialize, accept, or inspect a local customer workspace;
+5. use the selected application's own commands in a prepared checkout.
+   Reserve Installer for requested setup, repair or an explicit workspace
+   operation. The backend starts without this workspace.
 6. never commit child application source as `nodics.exp` workspace tools.
 
 ## Ownership
