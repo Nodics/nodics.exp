@@ -1,3 +1,20 @@
+/*
+    Nodics - Frontend Workspace Tooling
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+ */
+
+/**
+ * @module nodics.exp/workspace-tools/apps-contract.test
+ * @description Checks child package identity, repository paths and command delegation against the workspace catalogue.
+ * @layer test
+ * @owner nodics.exp
+ * @override Add assertions for catalogue changes without requiring child checkouts.
+ */
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
